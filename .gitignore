@@ -2,5 +2,12 @@
 *.swp
 *~
 
-# build
-/build*/
+# ビルドで自動生成されるフォルダ
+build/
+
+# VS Codeのローカル設定（共有しない場合）
+.vscode/
+
+# その他、OSごとの不要ファイル
+.DS_Store
+Thumbs.db

@@ -1,0 +1,26 @@
+
+
+#ifndef MY_BLE_SERVICE_H_
+#define MY_BLE_SERVICE_H_
+
+#include <zephyr/types.h>
+
+// 1. サービスのUUID (USER_SERVICE_UUID に相当)
+#define BT_UUID_MY_SERVICE_VAL \
+    BT_UUID_128_ENCODE(0x12345678, 0x1234, 0x5678, 0x1234, 0x56789abcdef0)
+#define BT_UUID_MY_SERVICE BT_UUID_DECLARE_128(BT_UUID_MY_SERVICE_VAL)
+
+// 2. Notify用キャラクタリスティック (NOTIFY_CHARACTERISTIC_UUID に相当)
+#define BT_UUID_MY_NOTIFY_CHRC_VAL \
+    BT_UUID_128_ENCODE(0x12345679, 0x1234, 0x5678, 0x1234, 0x56789abcdef0)
+#define BT_UUID_MY_NOTIFY_CHRC BT_UUID_DECLARE_128(BT_UUID_MY_NOTIFY_CHRC_VAL)
+
+// 3. Write用キャラクタリスティック (WRITE_CHARACTERISTIC_UUID に相当)
+#define BT_UUID_MY_WRITE_CHRC_VAL \
+    BT_UUID_128_ENCODE(0x1234567a, 0x1234, 0x5678, 0x1234, 0x56789abcdef0)
+#define BT_UUID_MY_WRITE_CHRC BT_UUID_DECLARE_128(BT_UUID_MY_WRITE_CHRC_VAL)
+
+// main.c からダミーデータを送るための関数
+int my_service_send_notify(uint8_t *data, uint16_t len);
+
+#endif /* MY_BLE_SERVICE_H_ */
